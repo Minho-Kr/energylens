@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 authors = ["Minho"]
 description = "Interval meter data (15-min kW or cumulative kWh registers) to daily/monthly kWh, peak demand, time-of-use cost and CO2 in one report"
-license = "LicenseRef-Proprietary"
+license = "MIT OR Apache-2.0"
 repository = "https://github.com/Minho-Kr/energylens"
 publish = false
 
