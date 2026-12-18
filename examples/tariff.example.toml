@@ -1,0 +1,38 @@
+# EXAMPLE TARIFF — made-up numbers for demonstration only.
+# This is NOT a real utility rate. Copy it and enter the rates from your own contract.
+name = "Example TOU tariff (made-up numbers, not a real utility rate)"
+note = "Illustrative only. Replace every number with your utility contract before relying on the cost figures."
+currency = "KRW"
+basic_charge = 500000          # per calendar month
+demand_charge = 8000           # per kW of the month's highest 15-min demand
+demand_periods = ["mid", "peak"]  # demand counts only in these periods (empty = all hours)
+tax_percent = 10
+co2_kg_per_kwh = 0.45          # EXAMPLE emission factor — use the official factor for your grid and year
+holidays = ["2026-01-01", "2026-02-16", "2026-02-17", "2026-02-18", "2026-03-02"]
+
+[[seasons]]
+name = "summer"
+months = [6, 7, 8]
+default_rate = 90
+periods = [
+  { name = "peak", rate = 220, hours = [[11, 12], [13, 18]], days = "weekday" },
+  { name = "mid",  rate = 140, hours = [[8, 11], [12, 13], [18, 22]], days = "weekday" },
+]
+
+[[seasons]]
+name = "spring-autumn"
+months = [3, 4, 5, 9, 10]
+default_rate = 85
+periods = [
+  { name = "peak", rate = 150, hours = [[11, 12], [13, 18]], days = "weekday" },
+  { name = "mid",  rate = 110, hours = [[8, 11], [12, 13], [18, 22]], days = "weekday" },
+]
+
+[[seasons]]
+name = "winter"
+months = [11, 12, 1, 2]
+default_rate = 95
+periods = [
+  { name = "peak", rate = 200, hours = [[10, 12], [17, 20], [22, 23]], days = "weekday" },
+  { name = "mid",  rate = 140, hours = [[8, 10], [12, 17], [20, 22]], days = "weekday" },
+]
